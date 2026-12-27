@@ -11,22 +11,22 @@ sprite  Clean capture + AI background removal (rembg).  Saves a transparent
 Examples
 --------
 # Basic clean screenshot
-python examples/capture_viewport.py --output C:/tmp/snap.png
+python rendering/capture_viewport/capture_viewport.py --output C:/tmp/snap.png
 
 # Sprite with transparent background (default mode)
-python examples/capture_viewport.py --mode sprite --output C:/tmp/sprite.png
+python rendering/capture_viewport/capture_viewport.py --mode sprite --output C:/tmp/sprite.png
 
 # Sprite with a custom backdrop colour to improve edge separation
-python examples/capture_viewport.py --mode sprite --backdrop 0,0,255 --output C:/tmp/sprite.png
+python rendering/capture_viewport/capture_viewport.py --mode sprite --backdrop 0,0,255 --output C:/tmp/sprite.png
 
 # Sprite without alpha matting (faster, lower quality edges)
-python examples/capture_viewport.py --mode sprite --no-alpha-matting --output C:/tmp/sprite.png
+python rendering/capture_viewport/capture_viewport.py --mode sprite --no-alpha-matting --output C:/tmp/sprite.png
 
 # Raw capture -- no overlay hiding
-python examples/capture_viewport.py --mode raw --output C:/tmp/raw.png
+python rendering/capture_viewport/capture_viewport.py --mode raw --output C:/tmp/raw.png
 
 # Connect to a non-default DAZ Studio server
-python examples/capture_viewport.py --daz-url http://192.168.1.10:18811 --output C:/tmp/snap.png
+python rendering/capture_viewport/capture_viewport.py --daz-url http://192.168.1.10:18811 --output C:/tmp/snap.png
 """
 from __future__ import annotations
 

@@ -1,17 +1,13 @@
 # Multi Camera Render
 
+**Compatibility** — Script Server v2.20.0 and source revision `96a1064`, with dazpy 2.20.0.
+
 **Level:** Beginner
 **Category:** Rendering
 
 ## Overview
 
 Iterates every camera in the scene (or a named subset) and renders from each one to `<out>/<camera_label>.png`.  Useful for storyboarding and covering multiple angles in a single run.
-
-## What You'll Learn
-
-- Practical implementation of multi_camera_render workflow
-- SDK patterns for remote DAZ Studio control
-- Production-ready code structure
 
 ## Prerequisites
 
@@ -26,9 +22,9 @@ No additional dependencies beyond `dazpy`.
 ## Usage
 
 ```bash
-python rendering/multi_camera_render.py
-python rendering/multi_camera_render.py --out C:/renders --width 1920 --height 1080
-python rendering/multi_camera_render.py --cameras "Front" "Side" "Hero Shot"
+python rendering/multi_camera_render/multi_camera_render.py
+python rendering/multi_camera_render/multi_camera_render.py --out C:/renders --width 1920 --height 1080
+python rendering/multi_camera_render/multi_camera_render.py --cameras "Front" "Side" "Hero Shot"
 ```
 
 
@@ -40,14 +36,6 @@ python rendering/multi_camera_render.py --cameras "Front" "Side" "Hero Shot"
 | `--width PX` | `1920` | Render width |
 | `--height PX` | `1080` | Render height |
 
-
-## How It Works
-
-[See code comments in the script for detailed implementation walkthrough]
-
-## Output
-
-[Example-specific output description]
 
 ## Related Examples
 

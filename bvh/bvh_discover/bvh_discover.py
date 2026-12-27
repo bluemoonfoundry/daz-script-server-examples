@@ -40,11 +40,11 @@ ENVIRONMENT SETUP
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 4. Load the target generation in DAZ Studio, then run:
 
-       python docs/examples/bvh/bvh_discover.py --figure "Genesis 8 Female"
+       python bvh/bvh_discover/bvh_discover.py --figure "Genesis 8 Female"
 
 Usage:
     python bvh_discover.py --figure "Genesis 8 Female"
@@ -58,6 +58,9 @@ import json
 import sys
 
 from dazpy import DazClient, DazScene
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bvh_bone_maps"))
 from bvh_bone_maps import CANONICAL, CANONICAL_TO_DAZ
 
 # ── candidate name lists for auto-detection ────────────────────────────────────

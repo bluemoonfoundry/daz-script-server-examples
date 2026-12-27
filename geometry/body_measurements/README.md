@@ -1,17 +1,13 @@
 # Body Measurements
 
+**Compatibility** — Script Server v2.20.0 and source revision `96a1064`, with dazpy 2.20.0.
+
 **Level:** Advanced
 **Category:** Geometry
 
 ## Overview
 
 Computes practical body measurements for a selected figure by pulling the posed mesh into Python, slicing it with horizontal planes, and measuring the torso contour at each slice.  The example targets Genesis 8, Genesis 8.1, and Genesis 9 figures, but the same approach works for other figures too. Each reported measurement includes both centimeters and inches.
-
-## What You'll Learn
-
-- Practical implementation of body_measurements workflow
-- SDK patterns for remote DAZ Studio control
-- Production-ready code structure
 
 ## Prerequisites
 
@@ -21,12 +17,12 @@ Computes practical body measurements for a selected figure by pulling the posed 
 
 ## Dependencies
 
-No additional dependencies beyond `dazpy`.
+From the repository root, run `python -m pip install -r geometry/body_measurements/requirements.txt`.
 
 ## Usage
 
 ```bash
-pip install trimesh
+python geometry/body_measurements/body_measurements.py --figure "Genesis 9" --pretty
 ```
 
 
@@ -42,14 +38,6 @@ pip install trimesh
 | `--clothing` | off | Print bra and dress size estimates |
 | `--pretty` | off | Render summary as compact tables |
 
-
-## How It Works
-
-[See code comments in the script for detailed implementation walkthrough]
-
-## Output
-
-[Example-specific output description]
 
 ## Related Examples
 

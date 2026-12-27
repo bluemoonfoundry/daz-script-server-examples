@@ -1,83 +1,7 @@
-"""DAZ Studio Script Server example: VN (visual novel) render workflows.
-
-PURPOSE
--------
-Visual novel pipelines generate many renders of the same characters in different
-expressions, costumes, or compositions.  This example demonstrates four patterns
-that cover the common VN production cases:
-
-  Pattern 0 — Basic single render
-  Pattern A — Batch morph variants (submit all upfront, progress callback)
-  Pattern B — Interleaved scene setup (complex changes between renders)
-  Pattern C — Multi-figure scene (two characters, different expressions)
-
-Each pattern is a standalone function.  Run with --pattern 0|A|B|C to execute
-just that one, or omit --pattern to run all four in sequence.
-
-CHOOSING A PATTERN
-------------------
-  Pattern A: Only morphs differ between renders, no lighting/prop changes.
-             Use `render_variants()` — one batch POST, parallel queue execution.
-
-  Pattern B: Lighting, backdrops, prop visibility, or material properties differ.
-             Use a manual loop with `client.execute()` for scene setup between
-             `render()` calls.  The render queue is sequential, so setup scripts
-             submitted while one render is running will automatically execute
-             after it completes and before the next render starts.
-
-  Pattern C: Multiple figures in the scene each need different morph values.
-             Use `FigureMorphs` inside a `RenderVariant` (or directly in
-             `render()`).
-
-TRANSPARENT BACKGROUNDS
------------------------
-The render API does not manipulate backdrop nodes — transparency is a scene-level
-setting.  To produce renders with transparent backgrounds, use
-`client.execute()` to disable the environment/backdrop before calling `render()`,
-then re-enable it afterward:
-
-    client.execute(\"\"\"
-        var env = Scene.findNode("Environment");
-        if (env) env.setVisible(false);
-    \"\"\")
-    result = render(client, out_path, ...)
-    client.execute(\"\"\"
-        var env = Scene.findNode("Environment");
-        if (env) env.setVisible(true);
-    \"\"\")
-
-Alternatively, set the render output format to PNG and configure the iRay
-backdrop to "Scene Only" (no environment sphere) via DazScript before
-submitting each render.
-
-ENVIRONMENT SETUP
------------------
-1. DAZ Studio must be running with the DazScriptServer plugin loaded and its
-   HTTP server active (default: 127.0.0.1:18811).  Verify:
-
-       curl http://127.0.0.1:18811/health
-
-2. Install the Python dependencies:
-
-       python -m venv .venv
-       .venv\\Scripts\\activate          # Windows
-       # source .venv/bin/activate     # macOS / Linux
-       pip install requests
-
-3. Install the dazpy SDK (from the repo root):
-
-       pip install -e .
-
-4. Open a scene in DAZ Studio with a Genesis 9 figure labelled "Genesis 9"
-   (Patterns A, B, C also work with other figure labels — edit OUT_DIR and
-   FIGURE at the top of the file).
-
-       python docs/examples/rendering/vn_render_workflow.py
-       python docs/examples/rendering/vn_render_workflow.py --pattern A
-
-Usage:
-    python vn_render_workflow.py [--pattern {0,A,B,C}] [--out DIR]
-    [--figure LABEL] [--figure2 LABEL] [--width PX] [--height PX]
+"""Render a single proof (0), expression variants (A), a fill-light study (B),
+or two actors with different expressions (C) from a local Studio scene.
+Each pattern waits for its renders. B restores the light intensity afterwards.
+Run with --help for options; use a working copy of your scene.
 """
 
 from __future__ import annotations
@@ -85,9 +9,9 @@ from __future__ import annotations
 import argparse
 import os
 
-import dazpy
 from dazpy import DazClient
-from dazpy._render_api import (
+from dazpy import (
+    DazScene,
     FigureMorphs,
     RenderBase,
     RenderResult,
@@ -98,11 +22,9 @@ from dazpy._render_api import (
 
 # ── Defaults (edit these for your scene) ─────────────────────────────────────
 
-OUT_DIR  = "y:/tmp/vn"
+OUT_DIR  = "vn-renders"
 FIGURE   = "Genesis 9"
 FIGURE2  = "Genesis 9.1"   # used in Pattern C — must exist in scene
-WIDTH    = 1920
-HEIGHT   = 1080
 
 
 # ── Pattern 0: Basic single render ───────────────────────────────────────────
@@ -133,8 +55,6 @@ def pattern_a_batch_variants(
     print("\n── Pattern A: Batch morph variants ──")
 
     # Each variant specifies its own output path and morph values.
-    # Morphs are applied server-side at render time; the live DAZ scene is
-    # not modified.
     variants = [
         RenderVariant(
             output_path=os.path.join(out_dir, "A_neutral.png"),
@@ -173,101 +93,23 @@ def pattern_a_batch_variants(
 
 
 def pattern_b_interleaved(
-    client: DazClient, out_dir: str, figure: str, w: int, h: int
+    client: DazClient, out_dir: str, fill_label: str, w: int, h: int
 ) -> None:
-    """Render variants that require scene changes between frames.
-
-    Use this pattern when variants differ in ways the render payload cannot
-    express — lighting intensity, prop visibility, backdrop colour, material
-    properties, environment settings, etc.
-
-    HOW IT WORKS
-    ------------
-    The render queue is sequential: render N+1 only starts after render N
-    completes.  When a render is executing on the main thread, any
-    `client.execute()` calls you make from Python are queued up and will
-    run *after* the current render finishes and *before* the next render
-    starts.
-
-    This means you can safely interleave scene-setup scripts with render
-    submissions without race conditions:
-
-        [Python]               [DAZ Studio main thread]
-        execute(setup_A)  -->  apply setup A
-        submit render A   -->  (queued)
-                               run render A script → doRender()
-        execute(setup_B)  -->  (queued — blocked until render A completes)
-                               apply setup B        ← runs after render A
-        submit render B   -->  (queued)
-                               run render B script → doRender()
-
-    CAUTION: render_variants() does NOT interleave — it submits all variants
-    upfront before any scene changes.  Pattern B requires a manual loop.
-    """
-    print("\n── Pattern B: Interleaved scene setup ──")
-
-    # Define lighting states as DazScript snippets.
-    # In a real pipeline these would also configure backdrops, prop
-    # visibility, camera angles, etc.
-    lighting_scenes = [
-        ("B_day.png",    "// bright fill",   "setFillLightIntensity(1.0)"),
-        ("B_dusk.png",   "// warm low fill", "setFillLightIntensity(0.3)"),
-        ("B_night.png",  "// near dark",     "setFillLightIntensity(0.05)"),
-    ]
-
-    for filename, label, light_script in lighting_scenes:
-        out_path = os.path.join(out_dir, filename)
-
-        # 1. Apply scene setup for this render.
-        #    If a render is currently executing, this call blocks until it
-        #    completes — the setup script then runs immediately before the
-        #    next render starts.
-        _apply_lighting(client, light_script)
-
-        # 2. Submit the render and wait for it to complete.
-        #    Morphs and the output path come from the Python loop; the scene
-        #    state (lighting, backdrop, etc.) comes from step 1 above.
-        print(f"  Rendering {label} → {filename}")
-        result = render(
-            client, out_path,
-            figure=figure,
-            morphs={"Smile Full Face": 0.3},
-            width=w, height=h,
-            engine="iray",
-            timeout=300,
-        )
-        _print_result(result, label=filename)
-
-
-def _apply_lighting(client: DazClient, snippet: str) -> None:
-    """Stub: apply a lighting configuration via DazScript.
-
-    Replace the body with real DazScript that targets your scene's lights.
-    The helper function names used here (`setFillLightIntensity`) are
-    illustrative — use `Scene.findNodeByLabel("Fill Light")` and set the
-    actual property on the DzDistantLight / DzSpotLight object.
-    """
-    # Example DazScript for a real scene:
-    #
-    #   var fill = Scene.findNodeByLabel("Fill Light");
-    #   if (fill) {
-    #       var intensityProp = fill.findPropertyByLabel("Intensity");
-    #       if (intensityProp) intensityProp.setValue(0.3);
-    #   }
-    #
-    # For this demonstration we just print the snippet instead.
-    print(f"    scene setup: {snippet}")
-    # Uncomment when targeting a real scene:
-    # client.execute(f"""
-    #     var fill = Scene.findNodeByLabel("Fill Light");
-    #     if (fill) {{
-    #         var p = fill.findPropertyByLabel("Intensity");
-    #         if (p) p.setValue(0.3);
-    #     }}
-    # """)
-
-
-# ── Pattern C: Multi-figure scene ────────────────────────────────────────────
+    """Compare three fill levels with the same framing, pose and key light."""
+    fill = DazScene(client).find_light_by_label(fill_label)
+    baseline = fill.intensity
+    if baseline is None or baseline <= 0:
+        raise ValueError(f"{fill_label!r} needs an adjustable, positive Intensity")
+    try:
+        for mood, factor in [("day", 1.0), ("dusk", 0.3), ("night", 0.05)]:
+            fill.intensity = baseline * factor
+            result = render(client, os.path.join(out_dir, f"B_{mood}.png"),
+                            width=w, height=h, engine="iray", wait=True)
+            _print_result(result, label=mood)
+            if not result.success:
+                raise RuntimeError(result.error)
+    finally:
+        fill.intensity = baseline
 
 
 def pattern_c_multi_figure(
@@ -349,6 +191,7 @@ if __name__ == "__main__":
     )
     parser.add_argument("--out",     default=OUT_DIR,   help="Output directory")
     parser.add_argument("--figure",  default=FIGURE,    help="Primary figure label")
+    parser.add_argument("--fill-light", default="Fill Light", help="Light label for the three fill studies in pattern B")
     parser.add_argument("--figure2", default=FIGURE2,   help="Second figure label (Pattern C)")
     parser.add_argument("--width",   type=int, default=None,  help="Render width in pixels (default: use scene render settings)")
     parser.add_argument("--height",  type=int, default=None, help="Render height in pixels (default: use scene render settings)")
@@ -358,10 +201,11 @@ if __name__ == "__main__":
     w = args.width  or 0
     h = args.height or 0
 
+    args.out = os.path.abspath(args.out)
     os.makedirs(args.out, exist_ok=True)
 
     client = DazClient()
-    print(f"Connected to DAZ Studio at {client._base}")
+    print("Using local DAZ Studio")
     print(f"Output directory: {args.out}")
 
     run_all = args.pattern is None
@@ -372,7 +216,7 @@ if __name__ == "__main__":
     if run_all or p == "A":
         pattern_a_batch_variants(client, args.out, args.figure, w, h)
     if run_all or p == "B":
-        pattern_b_interleaved(client, args.out, args.figure, w, h)
+        pattern_b_interleaved(client, args.out, args.fill_light, w, h)
     if run_all or p == "C":
         pattern_c_multi_figure(client, args.out, args.figure, args.figure2, w, h)
 

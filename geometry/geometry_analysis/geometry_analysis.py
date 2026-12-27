@@ -44,11 +44,11 @@ ENVIRONMENT SETUP
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 4. Open a scene in DAZ Studio containing a figure, then run:
 
-       python docs/examples/geometry/geometry_analysis.py --figure "Genesis 9"
+       python geometry/geometry_analysis/geometry_analysis.py --figure "Genesis 9"
 
 Usage:
     python geometry_analysis.py --figure "Genesis 9"

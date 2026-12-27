@@ -1,17 +1,13 @@
 # Scene Inventory
 
+**Compatibility** — Script Server v2.20.0 and source revision `96a1064`, with dazpy 2.20.0.
+
 **Level:** Intermediate
 **Category:** Fundamentals
 
 ## Overview
 
 Collects a structured report for every node in the scene — type, label, world position, visibility, material names, vertex count, and (for figures) bone and morph counts.  Everything is gathered in a single DazScript call.
-
-## What You'll Learn
-
-- Practical implementation of scene_inventory workflow
-- SDK patterns for remote DAZ Studio control
-- Production-ready code structure
 
 ## Prerequisites
 
@@ -26,8 +22,8 @@ No additional dependencies beyond `dazpy`.
 ## Usage
 
 ```bash
-python fundamentals/scene_inventory.py
-python fundamentals/scene_inventory.py --out inventory.json --pretty
+python fundamentals/scene_inventory/scene_inventory.py
+python fundamentals/scene_inventory/scene_inventory.py --out inventory.json --pretty
 ```
 
 
@@ -37,14 +33,6 @@ python fundamentals/scene_inventory.py --out inventory.json --pretty
 |---|---|---|
 | `--out FILE` | stdout | Write JSON to this file instead of stdout |
 
-
-## How It Works
-
-[See code comments in the script for detailed implementation walkthrough]
-
-## Output
-
-[Example-specific output description]
 
 ## Related Examples
 

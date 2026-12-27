@@ -161,6 +161,10 @@ def main():
 
         readme_path = example_path / 'README.md'
 
+        if readme_path.exists():
+            skipped += 1
+            continue
+
         # Extract base example name for multi-file examples (comfyui_enhance/main -> comfyui_enhance)
         base_example_name = example_name.split('/')[0]
 

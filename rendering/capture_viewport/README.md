@@ -1,17 +1,13 @@
 # Capture Viewport
 
+**Compatibility** — Script Server v2.20.0 and source revision `96a1064`, with dazpy 2.20.0.
+
 **Level:** Beginner
 **Category:** Rendering
 
 ## Overview
 
 Captures the active DAZ Studio 3D viewport to a file without triggering an iRay render.  Three modes cover the common use cases:
-
-## What You'll Learn
-
-- Practical implementation of capture_viewport workflow
-- SDK patterns for remote DAZ Studio control
-- Production-ready code structure
 
 **SDK features used:**
 - `DazViewport.capture()`
@@ -27,12 +23,12 @@ Captures the active DAZ Studio 3D viewport to a file without triggering an iRay 
 
 ## Dependencies
 
-No additional dependencies beyond `dazpy`.
+From the repository root, run `python -m pip install -r rendering/capture_viewport/requirements.txt`.
 
 ## Usage
 
 ```bash
-pip install rembg
+python rendering/capture_viewport/capture_viewport.py --mode clean --output reference.png
 ```
 
 
@@ -47,14 +43,6 @@ pip install rembg
 | `--daz-url URL` | `http://127.0.0.1:18811` | DAZ Studio script server URL |
 | `--dry-run` | off | Print the plan without executing |
 
-
-## How It Works
-
-[See code comments in the script for detailed implementation walkthrough]
-
-## Output
-
-[Example-specific output description]
 
 ## Related Examples
 

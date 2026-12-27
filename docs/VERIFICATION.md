@@ -1,77 +1,36 @@
-# Repository Verification Checklist
+# Feature coverage and compatibility
 
-Run these checks to verify repository setup:
+The release baseline is [Script Server v2.20.0](https://github.com/bluemoonfoundry/daz-script-server/tree/v2.20.0) (`b46d41b`). The development baseline is [96a1064](https://github.com/bluemoonfoundry/daz-script-server/tree/96a1064865867e3467539e6ed23960931d7b3a4b). Both source trees identify their Python SDK as 2.20.0 and their TypeScript SDK as 0.4.1. A release-baseline label means the example uses interfaces present at both revisions. The earliest compatible older version was not established.
 
-## Structure Verification
+## Plugin and SDK coverage
 
-- [ ] All 9 category directories exist
-- [ ] Each example has its own folder
-- [ ] Each example folder contains Python script(s)
-- [ ] Each example has README.md
-- [ ] Examples with external deps have requirements.txt
+The two OpenAPI descriptions contain the same 30 operations. Some operations have several SDK entry points, and many scene-level helpers share the script execution route. The server’s parity checker finds a Python and TypeScript client mapping for each operation at the development revision. Compare the [release HTTP contract](https://github.com/bluemoonfoundry/daz-script-server/blob/v2.20.0/openapi.yaml), [Python module exports](https://github.com/bluemoonfoundry/daz-script-server/blob/v2.20.0/dazpy/__init__.py) and [TypeScript exports](https://github.com/bluemoonfoundry/daz-script-server/blob/v2.20.0/daz-ts/src/index.ts).
 
-```bash
-# Count examples per category
-for cat in fundamentals character animation geometry export rendering ml_data ai_vision bvh; do
-  count=$(find $cat -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l)
-  echo "$cat: $count examples"
-done
+| Feature family | Where to explore it |
+| --- | --- |
+| Health, status, metrics, capabilities and SDK version checks | Use the [client reference](https://github.com/bluemoonfoundry/daz-script-server/blob/v2.20.0/docs/api/client.rst) to inspect a connection. [Raw script](../fundamentals/raw_script/) is the first scene read. |
+| Script execution, batching, registered scripts, async requests, results and cancellation | [Batch reads](../fundamentals/batch_operations/) and [session handoff](../typescript/session_handoff/) cover interactive use. The [TS client guide](https://github.com/bluemoonfoundry/daz-script-server/blob/96a1064865867e3467539e6ed23960931d7b3a4b/daz-ts/README.md) covers request lifecycle and the registry. Python has sync and asyncio clients. |
+| Modal detection, response and rules | [Session handoff](../typescript/session_handoff/) reports a blocked session. Programmatic responses and rules are documented in the [HTTP contract](https://github.com/bluemoonfoundry/daz-script-server/blob/v2.20.0/openapi.yaml). |
+| Scene graph, properties, transforms, events, undo, state and save-copy | [Scene inventory](../fundamentals/scene_inventory/), [event monitor](../fundamentals/scene_event_monitor/), [pose transfer from a photo](../ai_vision/pose_transfer_photo/) and [working copies](../fundamentals/scene_save_copy/). |
+| Skeletons, morphs, rig profiles, IK and multi-figure contact | [Place a limb](../character/ik_bone_to_target/), [character state](../character/character_state/) and [stage a seated costume](../character/seated_costume/). Both SDKs have interaction and pose helpers. Python also exposes the high-level seat and clothing fit workflow. |
+| Timeline, animation, evaluated mesh and world-space bone sampling | [Bake keys](../animation/keyframe_baking/), [mix takes](../animation/animation_mixing/) and [check a planted foot](../animation/foot_plant_review/). The last reads bones alone across frames. |
+| Geometry, surfaces, material channels, modifiers, morph loading and dForce | [Geometry analysis](../geometry/geometry_analysis/), [color studies](../rendering/material_color_variations/) and [seated costume](../character/seated_costume/). Python’s [morph loader](https://github.com/bluemoonfoundry/daz-script-server/blob/v2.20.0/dazpy/_morph_loader.py) adds morphs from assets. |
+| Cameras, lights, shot design, coverage and continuity | [Dialogue coverage](../typescript/dialogue_coverage/) runs offline in TypeScript. [Portrait session](../rendering/portrait_session/) and [fill studies](../rendering/vn_render_workflow/) connect framing to lighting choices in Python. Both SDKs expose cinematics and shot libraries. |
+| Viewport capture, render settings, single frames, variants, animation, progress and cancellation | [Capture a reference](../rendering/capture_viewport/), [render variants](../rendering/batch_render_morph_variations/) and [deliver a proof](../rendering/proof_delivery/). For animation job submission and cancellation, see the [render API](https://github.com/bluemoonfoundry/daz-script-server/blob/v2.20.0/docs/api/render.rst). |
+| Job artifact manifests, downloads and byte ranges | [Proof delivery](../rendering/proof_delivery/) collects available render artifacts into a directory for the specific job. The [protocol](https://github.com/bluemoonfoundry/daz-script-server/blob/v2.20.0/openapi.yaml) describes individual artifact and range requests. |
+| Asset discovery, compatibility, pinning, fitted wardrobe, recipes and preflight | [Portrait session](../rendering/portrait_session/) uses a library-relative asset and the Python recipe lifecycle. The [recipe guide](https://github.com/bluemoonfoundry/daz-script-server/blob/v2.20.0/docs/scene_recipes.rst) covers discovery, pinned references, fitted clothing and conflict handling. |
+| Crowd staging, impostors and visibility culling | The Python [crowd reference](https://github.com/bluemoonfoundry/daz-script-server/blob/v2.20.0/docs/api/crowd.rst) covers larger background casts. See also the [impostor helpers](https://github.com/bluemoonfoundry/daz-script-server/blob/v2.20.0/dazpy/impostor.py) and [render culling API](https://github.com/bluemoonfoundry/daz-script-server/blob/v2.20.0/dazpy/_render_cull.py). |
+| Studio extensions and packages | The plugin’s [working package example](https://github.com/bluemoonfoundry/daz-script-server/tree/v2.20.0/examples/hello_package) demonstrates the package layout for running Python tools in Studio. |
 
-# Verify all have READMEs
-find . -mindepth 2 -maxdepth 2 -type d ! -path "./docs/*" ! -path "./tools/*" | while read dir; do
-  if [ ! -f "$dir/README.md" ]; then
-    echo "Missing README: $dir"
-  fi
-done
-```
+## Differences that affect examples
 
-## Documentation Verification
+- **Operator handoff.** The release plugin exposes registered-script and modal endpoints. The TypeScript wrappers used by this example arrived after the tag. Install daz-ts from `96a1064` as described in its README.
+- **Proof delivery.** The release has the render progress stream and artifact downloads. At `96a1064` a single Iray frame can report optional phase, iteration, elapsed time and convergence. Estimated percent can stay at zero while unknown. The example tolerates missing fields.
+- **Client behavior.** The development revision adds request identity and retry handling, and improves interrupted artifact downloads. Its render changes include restoring output dimensions. Use a working copy when comparing renders across versions. [Revision comparison](https://github.com/bluemoonfoundry/daz-script-server/compare/v2.20.0...96a1064865867e3467539e6ed23960931d7b3a4b).
+- **Unreal.** The earlier headless example did not establish a completed Unreal render and applied DAZ bone-local rotations in world space. The [pose handoff](../export/unreal_pose_handoff/) ends at the verified DAZ export interface. A target rig adapter is required for playback.
 
-- [ ] Root README has comprehensive table
-- [ ] Root README has categories section
-- [ ] Root README has skill level guide
-- [ ] LICENSE file present (AGPL v3)
-- [ ] CONTRIBUTING.md present
-- [ ] All example READMEs follow template
+## Verification scope
 
-```bash
-# Check root README structure
-grep -c "## Overview" README.md
-grep -c "## Categories" README.md
-grep -c "## Skill Level Guide" README.md
+Each Python entry point was checked for startup against SDK source from both revisions. Offline checks include recipe validation, the sprite and ComfyUI plans, dialogue coverage, the photo/IK unit suites, and regression tests for fill-light restoration and multi-batch foot sampling. All 62 tests passed with each SDK snapshot. The release and development TypeScript SDKs were built separately. Dialogue coverage runs with either SDK. The handoff requires the development build and was exercised against a live 2.20.0 plugin. Live Python checks included raw scene reads.
 
-# Check example READMEs have required sections
-for readme in */*/README.md; do
-  if ! grep -q "## Overview" "$readme"; then
-    echo "Missing Overview: $readme"
-  fi
-done
-```
-
-## Metadata Verification
-
-- [ ] GitHub topics set
-- [ ] Repository description set
-- [ ] .gitignore configured
-- [ ] All commits pushed
-
-```bash
-# Check remote status
-git status
-git log --oneline | head -10
-
-# Verify topics (requires gh CLI)
-gh repo view bluemoonfoundry/daz-script-server-examples --json repositoryTopics
-```
-
-## Parent Repository Updates
-
-- [ ] MOVED.md created in parent docs/examples/
-- [ ] Parent README updated with link to new repo
-- [ ] Parent repo changes committed
-
-```bash
-cd ../daz-script-server
-git log --oneline | head -3
-cat docs/examples/MOVED.md
-```
+Rendering, scene changes, dForce simulation, camera placement, and external Studio-to-ComfyUI and USD handoffs still need visual acceptance on a disposable scene with the appropriate assets, models and renderer. For a reproducible visual pass, use a dressed figure, a chair and a named fill light. Compare the portrait’s two framings, inspect the seated hem and heels, and compare the three fill proofs side by side.

@@ -41,11 +41,11 @@ ENVIRONMENT SETUP
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 4. Open any scene in DAZ Studio, then run:
 
-       python docs/examples/fundamentals/scene_inventory.py
+       python fundamentals/scene_inventory/scene_inventory.py
 
 Usage:
     python scene_inventory.py

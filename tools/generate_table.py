@@ -11,7 +11,7 @@ def find_all_examples():
     examples = []
 
     categories = ['fundamentals', 'character', 'animation', 'geometry',
-                  'export', 'rendering', 'ml_data', 'ai_vision', 'bvh']
+                  'export', 'rendering', 'ml_data', 'ai_vision', 'bvh', 'typescript']
 
     for category in categories:
         cat_path = Path(category)
@@ -26,7 +26,7 @@ def find_all_examples():
 
                 # Extract description from README
                 readme_path = example_dir / 'README.md'
-                with open(readme_path) as f:
+                with open(readme_path, encoding='utf-8') as f:
                     readme_content = f.read()
                     # Extract Overview section
                     import re

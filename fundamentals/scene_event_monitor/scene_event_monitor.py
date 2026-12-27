@@ -41,14 +41,14 @@ ENVIRONMENT SETUP
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 4. Start DAZ Studio with a scene loaded, then run one of:
 
-       python docs/examples/fundamentals/scene_event_monitor.py monitor
-       python docs/examples/fundamentals/scene_event_monitor.py monitor --filter node,selection
-       python docs/examples/fundamentals/scene_event_monitor.py log --out events.jsonl
-       python docs/examples/fundamentals/scene_event_monitor.py wait-for --type node.added
+       python fundamentals/scene_event_monitor/scene_event_monitor.py monitor
+       python fundamentals/scene_event_monitor/scene_event_monitor.py monitor --filter node,selection
+       python fundamentals/scene_event_monitor/scene_event_monitor.py log --out events.jsonl
+       python fundamentals/scene_event_monitor/scene_event_monitor.py wait-for --type node.added
 
 Usage:
     python scene_event_monitor.py monitor [--filter CATEGORIES] [--quiet]

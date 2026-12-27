@@ -1,17 +1,13 @@
 # Expression Transfer
 
+**Compatibility** — Script Server v2.20.0 and source revision `96a1064`, with dazpy 2.20.0.
+
 **Level:** Advanced
 **Category:** AI/Vision
 
 ## Overview
 
 Extracts a facial expression from a photo using MediaPipe FaceLandmarker, computes Action Unit (AU) magnitudes from landmark geometry entirely in Python, and applies the result to a Genesis 9 figure's FACS HD expression controls in a single HTTP call.
-
-## What You'll Learn
-
-- Practical implementation of expression_transfer workflow
-- SDK patterns for remote DAZ Studio control
-- Production-ready code structure
 
 ## Prerequisites
 
@@ -21,12 +17,12 @@ Extracts a facial expression from a photo using MediaPipe FaceLandmarker, comput
 
 ## Dependencies
 
-No additional dependencies beyond `dazpy`.
+From the repository root, run `python -m pip install -r ai_vision/expression_transfer/requirements.txt`.
 
 ## Usage
 
 ```bash
-pip install mediapipe opencv-python numpy
+python ai_vision/expression_transfer/expression_transfer.py expression.jpg --figure "Genesis 9"
 ```
 
 
@@ -41,14 +37,6 @@ pip install mediapipe opencv-python numpy
 | `--list-properties` | off | List all numeric properties on the figure and exit |
 | `--search TERM` | — | Filter `--list-properties` output by case-insensitive substring |
 
-
-## How It Works
-
-[See code comments in the script for detailed implementation walkthrough]
-
-## Output
-
-[Example-specific output description]
 
 ## Related Examples
 

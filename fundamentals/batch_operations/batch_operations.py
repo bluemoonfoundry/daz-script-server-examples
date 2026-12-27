@@ -50,11 +50,11 @@ ENVIRONMENT SETUP
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 4. Open a scene in DAZ Studio with one or more figures, then run:
 
-       python docs/examples/fundamentals/batch_operations.py
+       python fundamentals/batch_operations/batch_operations.py
 
 Usage:
     python batch_operations.py
@@ -62,6 +62,7 @@ Usage:
 """
 
 import argparse
+import json
 import time
 
 from dazpy import Batch, DazClient, DazScene
@@ -105,7 +106,7 @@ if __name__ == "__main__":
     futures = []
     with Batch(client) as b:
         for i, skel in enumerate(skeletons):
-            label_js = repr(skel._identifier.value)  # JS string literal
+            name_js = json.dumps(skel._identifier.value)
             key = f"_r{i}"
 
             # Build a self-contained JS snippet that locates this specific skeleton
@@ -114,7 +115,7 @@ if __name__ == "__main__":
                 f"var {key} = (function() {{",
                 f"  var _sl = Scene.getSkeletonList();",
                 f"  for (var _i = 0; _i < _sl.length; _i++) {{",
-                f"    if (_sl[_i].getLabel() === {label_js}) {{",
+                f"    if (_sl[_i].getName() === {name_js}) {{",
                 f"      var _s = _sl[_i];",
                 f"      var _obj = _s.getObject();",
                 f"      var _nm = _obj ? _obj.getNumModifiers() : 0;",
@@ -131,7 +132,7 @@ if __name__ == "__main__":
     rows = []
     for skel, future in zip(skeletons, futures):
         data = future.value
-        if data:
+        if isinstance(data, list) and len(data) == 3:
             label, n_bones, n_mods = data
             rows.append((label, n_bones, n_mods))
         else:
@@ -158,7 +159,6 @@ if __name__ == "__main__":
 
             # morph count isn't a direct SDK property, so simulate with a raw call
             from dazpy._script_builder import ScriptBuilder
-            import json as _json
             lookup = ScriptBuilder.skeleton_lookup(skel._identifier)
             script = f"""(function(){{
                 {lookup}

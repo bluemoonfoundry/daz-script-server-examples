@@ -1,17 +1,13 @@
 # BVH Discover
 
+**Compatibility** — Script Server v2.20.0 and source revision `96a1064`, with dazpy 2.20.0.
+
 **Level:** Intermediate
 **Category:** BVH
 
 ## Overview
 
 Connects to a running DAZ Studio instance, reads every bone name from a specified figure, and emits a ready-to-paste CANONICAL_TO_DAZ block for bvh_bone_maps.py. Lets you verify or extend bone-name mapping tables for any DAZ generation without manually browsing the rig.
-
-## What You'll Learn
-
-- Practical implementation of bvh_discover workflow
-- SDK patterns for remote DAZ Studio control
-- Production-ready code structure
 
 **SDK features used:**
 - Bone querying and enumeration
@@ -33,14 +29,6 @@ No additional dependencies beyond `dazpy`.
 ```bash
 python bvh/bvh_discover/bvh_discover.py
 ```
-
-## How It Works
-
-[See code comments in the script for detailed implementation walkthrough]
-
-## Output
-
-[Example-specific output description]
 
 ## Related Examples
 

@@ -1,0 +1,7 @@
+{
+  "name": "script-server-typescript-examples",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "dependencies": { "@bluemoonfoundry/daz-ts": "0.4.1" }
+}

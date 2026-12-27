@@ -45,11 +45,11 @@ ENVIRONMENT SETUP
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 4. Open a scene in DAZ Studio with an animated figure, then run:
 
-       python docs/examples/animation/keyframe_baking.py --figure "Genesis 9"
+       python animation/keyframe_baking/keyframe_baking.py --figure "Genesis 9"
 
 Usage:
     python keyframe_baking.py --figure "Genesis 9"

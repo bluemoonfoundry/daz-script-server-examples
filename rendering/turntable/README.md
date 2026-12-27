@@ -1,17 +1,13 @@
 # Turntable
 
+**Compatibility** — Script Server v2.20.0 and source revision `96a1064`, with dazpy 2.20.0.
+
 **Level:** Beginner
 **Category:** Rendering
 
 ## Overview
 
 Rotates a figure around its local Y axis in equal steps and renders each frame to a numbered PNG.  Existing X and Z rotations are preserved so a posed character stays posed throughout the spin.
-
-## What You'll Learn
-
-- Practical implementation of turntable workflow
-- SDK patterns for remote DAZ Studio control
-- Production-ready code structure
 
 ## Prerequisites
 
@@ -26,7 +22,8 @@ No additional dependencies beyond `dazpy`.
 ## Usage
 
 ```bash
-ffmpeg -framerate 24 -i frame_%03d.png turntable.mp4
+python rendering/turntable/turntable.py --figure "Genesis 9" --out turntable
+ffmpeg -framerate 24 -i turntable/frame_%03d.png turntable.mp4
 ```
 
 
@@ -39,14 +36,6 @@ ffmpeg -framerate 24 -i frame_%03d.png turntable.mp4
 | `--out DIR` | `y:/tmp/turntable` | Output directory |
 | `--width PX` | `1920` | Render width in pixels |
 
-
-## How It Works
-
-[See code comments in the script for detailed implementation walkthrough]
-
-## Output
-
-[Example-specific output description]
 
 ## Related Examples
 

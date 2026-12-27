@@ -1,17 +1,13 @@
 # BVH Import
 
+**Compatibility** — Script Server v2.20.0 and source revision `96a1064`, with dazpy 2.20.0.
+
 **Level:** Advanced
 **Category:** BVH
 
 ## Overview
 
 Parses a BVH motion capture file entirely in Python, retargets the bone rotations to the DAZ Studio internal naming for the detected generation, and drives the live rig one frame at a time over HTTP. Demonstrates pure-Python BVH parsing and frame-by-frame animation application via HTTP.
-
-## What You'll Learn
-
-- Practical implementation of bvh_import workflow
-- SDK patterns for remote DAZ Studio control
-- Production-ready code structure
 
 **SDK features used:**
 - BVH file parsing and retargeting
@@ -32,16 +28,8 @@ No additional dependencies beyond `dazpy`.
 ## Usage
 
 ```bash
-python bvh/bvh_import/bvh_import.py
+python bvh/bvh_import/bvh_import.py bvh/A_test.bvh --figure "Genesis 9"
 ```
-
-## How It Works
-
-[See code comments in the script for detailed implementation walkthrough]
-
-## Output
-
-[Example-specific output description]
 
 ## Related Examples
 

@@ -38,11 +38,11 @@ ENVIRONMENT SETUP
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 4. Open a scene in DAZ Studio containing the target node and material, then run:
 
-       python docs/examples/rendering/material_color_variations.py --node "Cube" --material "Default"
+       python rendering/material_color_variations/material_color_variations.py --node "Cube" --material "Default"
 
 Usage:
     python material_color_variations.py --node "Cube" --material "Default"

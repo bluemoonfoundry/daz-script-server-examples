@@ -1,17 +1,13 @@
 # Scene Save Copy
 
+**Compatibility** — Script Server v2.20.0 and source revision `96a1064`, with dazpy 2.20.0.
+
 **Level:** Beginner
 **Category:** Fundamentals
 
 ## Overview
 
-Saves a copy of the current scene to a new path — the Python equivalent of DAZ Studio's "Save a Copy As…" menu option — without changing the scene's internal filename or dirty flag.
-
-## What You'll Learn
-
-- Practical implementation of scene_save_copy workflow
-- SDK patterns for remote DAZ Studio control
-- Production-ready code structure
+Saves a copy of the current scene to a new path — the Python equivalent of DAZ Studio's "Save a Copy As…" menu option.
 
 **SDK features used:**
 - `DazScene.save_copy()`
@@ -31,9 +27,9 @@ No additional dependencies beyond `dazpy`.
 ## Usage
 
 ```bash
-python fundamentals/scene_save_copy.py --dest C:/backups/scene_v2.duf
-python fundamentals/scene_save_copy.py --dest C:/backups/scene_v2.duf --compare
-python fundamentals/scene_save_copy.py --dest C:/backups/scene_v2.duf --dry-run
+python fundamentals/scene_save_copy/scene_save_copy.py --dest C:/backups/scene_v2.duf
+python fundamentals/scene_save_copy/scene_save_copy.py --dest C:/backups/scene_v2.duf --compare
+python fundamentals/scene_save_copy/scene_save_copy.py --dest C:/backups/scene_v2.duf --dry-run
 ```
 
 
@@ -47,14 +43,6 @@ python fundamentals/scene_save_copy.py --dest C:/backups/scene_v2.duf --dry-run
 | `--host HOST` | `127.0.0.1` | Server host |
 | `--port PORT` | `18811` | Server port |
 
-
-## How It Works
-
-[See code comments in the script for detailed implementation walkthrough]
-
-## Output
-
-[Example-specific output description]
 
 ## Related Examples
 

@@ -43,12 +43,12 @@ ENVIRONMENT SETUP
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 4. Open a scene in DAZ Studio containing a Genesis 9 figure with FACS HD
    applied, then run:
 
-       python docs/examples/ai_vision/expression_transfer.py photo.jpg
+       python ai_vision/expression_transfer/expression_transfer.py photo.jpg
 
 Usage:
     python expression_transfer.py photo.jpg

@@ -21,8 +21,6 @@ class PipelineConfig:
     comfyui_url: str = "http://127.0.0.1:8188"
     watch_dir: str = field(default_factory=tempfile.gettempdir)
     output_dir: str = field(default_factory=tempfile.gettempdir)
-    snapshot_width: int = 1024
-    snapshot_height: int = 1024
     denoise_strength: float = 0.45
     checkpoint_name: str = "v1-5-pruned-emaonly.ckpt"
     steps: int = 20

@@ -1,5 +1,7 @@
 # Pose Transfer (Photo)
 
+**Compatibility** — Script Server v2.20.0 and source revision `96a1064`, with dazpy 2.20.0.
+
 **Level:** Advanced
 **Category:** AI/Vision
 
@@ -9,7 +11,7 @@ Extracts a body pose from a photo using MediaPipe PoseLandmarker, then drives a 
 
 ## What You'll Learn
 
-- Building a custom multi-effector IK solve on top of the script server's raw-DazScript escape hatch (see `fundamentals/raw_script/`), when the SDK's own single-effector `hand_to_target()`/`foot_to_target()` (used directly in `character/ik_bone_to_target/`) isn't enough
+- Building a custom multi-effector IK solve on top of the script server's raw-DazScript escape hatch (see `fundamentals/raw_script/`), when the single-effector solver `align_single_limb_target()` (see [the limb placement example](../../character/ik_bone_to_target/)) isn't enough
 - Why chain composition matters for IK quality: a shared root bone (`spine4`, `hip`) reached by more than one limb's chain lets the solver "cheat" by moving that shared bone instead of the limb itself — sometimes producing a lower position error at the cost of an anatomically wrong pose
 - Adding a null-space secondary objective (rest-pose bias) to a damped-least-squares IK solve using numpy
 - Auto-calibrating a photo's scale/origin against a live figure's own rest-pose measurements
@@ -23,6 +25,8 @@ Extracts a body pose from a photo using MediaPipe PoseLandmarker, then drives a 
 - `dazpy` installed (`pip install dazpy`)
 
 ## Dependencies
+
+Run the commands on this page from `ai_vision/pose_transfer_photo/`.
 
 ```bash
 pip install mediapipe opencv-python numpy

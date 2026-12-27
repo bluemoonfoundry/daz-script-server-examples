@@ -1,62 +1,14 @@
-# Comfyui Enhance
+# Develop a viewport sketch with ComfyUI
 
-**Level:** Advanced
-**Category:** Rendering
+**Compatibility** — Script Server v2.20.0 and source revision `96a1064`, with dazpy 2.20.0.
 
-## Overview
+Use a Studio viewport capture as the input to an img2img pass. Install this example’s dependencies and load the checkpoint named in `config.py` on a running ComfyUI instance. The capture uses the current viewport size. Studio and the client must share the snapshot location.
 
-End-to-end pipeline that captures the active DAZ Studio viewport and submits the result to a local [ComfyUI](https://github.com/comfyanonymous/ComfyUI) instance for img2img enhancement via a photorealistic diffusion model.
-
-## What You'll Learn
-
-- Practical implementation of comfyui_enhance workflow
-- SDK patterns for remote DAZ Studio control
-- Production-ready code structure
-
-**SDK features used:**
-- `DazViewport.capture()`
-- `DazClient`
-
-## Prerequisites
-
-- DAZ Studio with DazScriptServer plugin running
-- `dazpy` installed (`pip install dazpy`)
-- Basic Python knowledge
-
-## Dependencies
-
-Install additional dependencies:
-```bash
-pip install -r requirements.txt
+```sh
+python -m pip install -r rendering/comfyui_enhance/requirements.txt
+python rendering/comfyui_enhance/main.py --output study.png --dry-run
+python rendering/comfyui_enhance/main.py --output study.png
+python rendering/comfyui_enhance/main.py --snapshot-path sketch.png --output variation.png --denoise 0.35
 ```
 
-## Usage
-
-```bash
-pip install requests watchdog Pillow
-```
-
-
-### Arguments
-
-| Argument | Default | Description |
-|---|---|---|
-| `--output PATH` | *(required)* | Output path for the enhanced image |
-| `--checkpoint NAME` | *(from config.py)* | ComfyUI checkpoint filename override |
-| `--denoise FLOAT` | `0.45` | Denoise strength (0.0 = no change, 1.0 = full generation) |
-| `--no-watch` | off | Skip file watcher; use `--snapshot-path` directly |
-| `--snapshot-path PATH` | — | Existing snapshot to submit (requires `--no-watch`) |
-| `--dry-run` | off | Print plan without executing |
-
-
-## How It Works
-
-[See code comments in the script for detailed implementation walkthrough]
-
-## Output
-
-[Example-specific output description]
-
-## Related Examples
-
-- See main repository [README](../../README.md) for related examples
+The final command uses an existing image and requires only the ComfyUI service. Lower denoise values preserve more of the original composition. `--checkpoint` selects another installed checkpoint.

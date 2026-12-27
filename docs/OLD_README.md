@@ -1,5 +1,7 @@
 # dazpy Examples
 
+Archived before extraction. Use the [current example catalog](../README.md) for paths and compatibility.
+
 These scripts demonstrate how to use the `dazpy` Python SDK to control DAZ
 Studio remotely.  Each one requires the **DazScriptServer plugin** to be
 running inside DAZ Studio and `dazpy` installed in your Python environment.

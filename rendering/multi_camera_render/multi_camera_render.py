@@ -38,11 +38,11 @@ ENVIRONMENT SETUP
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 4. Open a scene in DAZ Studio with one or more cameras, then run:
 
-       python docs/examples/rendering/multi_camera_render.py
+       python rendering/multi_camera_render/multi_camera_render.py
 
 Usage:
     python multi_camera_render.py

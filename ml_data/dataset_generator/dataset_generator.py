@@ -39,11 +39,11 @@ ENVIRONMENT SETUP
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 4. Open a scene in DAZ Studio containing a Genesis 9 figure, then run:
 
-       python docs/examples/ml_data/dataset_generator.py
+       python ml_data/dataset_generator/dataset_generator.py
 
 Usage:
     python dataset_generator.py [--count 100] [--out C:/dataset] [--size 512]

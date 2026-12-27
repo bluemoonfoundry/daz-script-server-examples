@@ -1,17 +1,13 @@
 # Geometry Analysis
 
+**Compatibility** — Script Server v2.20.0 and source revision `96a1064`, with dazpy 2.20.0.
+
 **Level:** Intermediate
 **Category:** Geometry
 
 ## Overview
 
 Retrieves a figure's mesh metadata, computes axis-aligned bounding boxes for both the rest and posed mesh, lists face and material groups with their face counts, and demonstrates Python-side utilities such as quad-to-triangle conversion and `Vec3`-wrapped vertex access.
-
-## What You'll Learn
-
-- Practical implementation of geometry_analysis workflow
-- SDK patterns for remote DAZ Studio control
-- Production-ready code structure
 
 **SDK features used:**
 - `DazGeometry.mesh_info()`
@@ -42,9 +38,9 @@ No additional dependencies beyond `dazpy`.
 ## Usage
 
 ```bash
-python geometry/geometry_analysis.py --figure "Genesis 9"
-python geometry/geometry_analysis.py --figure "Genesis 9" --groups
-python geometry/geometry_analysis.py --figure "Genesis 9" --triangulate --out tris.json
+python geometry/geometry_analysis/geometry_analysis.py --figure "Genesis 9"
+python geometry/geometry_analysis/geometry_analysis.py --figure "Genesis 9" --groups
+python geometry/geometry_analysis/geometry_analysis.py --figure "Genesis 9" --triangulate --out tris.json
 ```
 
 
@@ -57,14 +53,6 @@ python geometry/geometry_analysis.py --figure "Genesis 9" --triangulate --out tr
 | `--triangulate` | off | Fetch all faces and export an all-triangle mesh |
 | `--out FILE` | `triangles.json` | Output path when `--triangulate` is used |
 
-
-## How It Works
-
-[See code comments in the script for detailed implementation walkthrough]
-
-## Output
-
-[Example-specific output description]
 
 ## Related Examples
 

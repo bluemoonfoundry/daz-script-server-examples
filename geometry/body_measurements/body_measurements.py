@@ -176,7 +176,7 @@ class ClothingEstimate:
     note: str | None = None
 
 
-CALIBRATION_FILE = Path(__file__).with_name("body_measurements.calibration.json")
+CALIBRATION_FILE = Path(__file__).resolve().parents[1] / "body_measurements.calibration.json"
 
 
 def _measurement_calibration_from_dict(payload: dict) -> MeasurementCalibration:

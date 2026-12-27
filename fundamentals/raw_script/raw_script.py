@@ -36,11 +36,11 @@ ENVIRONMENT SETUP
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 4. Open a scene in DAZ Studio and select any node, then run:
 
-       python docs/examples/fundamentals/raw_script.py
+       python fundamentals/raw_script/raw_script.py
 
 Usage:
     python raw_script.py
@@ -66,7 +66,8 @@ if __name__ == "__main__":
             var node = Scene.getPrimarySelection();
             if (!node) return null;
             var obj  = node.getObject();
-            var geo  = obj ? obj.getCurrentShape().getGeometry() : null;
+            var shape = obj ? obj.getCurrentShape() : null;
+            var geo = shape ? shape.getGeometry() : null;
             return {
                 name:     node.getName(),
                 label:    node.getLabel(),

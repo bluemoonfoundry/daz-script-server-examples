@@ -54,7 +54,7 @@ It is imported by bvh_import.py and bvh_discover.py, both of which require:
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 Usage:
     # Import from bvh_import.py or bvh_discover.py — not run directly.

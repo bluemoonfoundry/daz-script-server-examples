@@ -44,11 +44,11 @@ ENVIRONMENT SETUP
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 4. Open a scene in DAZ Studio with a Genesis figure, then run:
 
-       python docs/examples/bvh/bvh_import.py walk.bvh
+       python bvh/bvh_import/bvh_import.py walk.bvh
 
 Usage:
     python bvh_import.py walk.bvh
@@ -67,6 +67,10 @@ import time
 from dataclasses import dataclass, field
 
 from dazpy import DazClient, DazRenderSettings
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bvh_bone_maps"))
 from bvh_bone_maps import (
     BVH_TO_CANONICAL, CANONICAL_TO_DAZ,
     build_bvh_to_daz, detect_convention,

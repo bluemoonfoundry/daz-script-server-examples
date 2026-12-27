@@ -1,17 +1,13 @@
 # Scene To Usd
 
+**Compatibility** — Script Server v2.20.0 and source revision `96a1064`, with dazpy 2.20.0.
+
 **Level:** Advanced
 **Category:** Export
 
 ## Overview
 
 Interrogates the live DAZ Studio scene through the HTTP API and writes a Pixar USD file — without touching the DAZ Studio UI, loading extra plugins, or modifying the scene.
-
-## What You'll Learn
-
-- Practical implementation of scene_to_usd workflow
-- SDK patterns for remote DAZ Studio control
-- Production-ready code structure
 
 **SDK features used:**
 - `DazGeometry.bounding_box_posed()`
@@ -28,12 +24,12 @@ Interrogates the live DAZ Studio scene through the HTTP API and writes a Pixar U
 
 ## Dependencies
 
-No additional dependencies beyond `dazpy`.
+From the repository root, run `python -m pip install -r export/scene_to_usd/requirements.txt`.
 
 ## Usage
 
 ```bash
-pip install usd-core
+python export/scene_to_usd/scene_to_usd.py --out scene.usda
 ```
 
 
@@ -45,14 +41,6 @@ pip install usd-core
 | `--morphs` | off | Export active shape morphs as UsdSkel blend shapes |
 | `--figure LABEL` | all figures | Export only the named figure |
 
-
-## How It Works
-
-[See code comments in the script for detailed implementation walkthrough]
-
-## Output
-
-[Example-specific output description]
 
 ## Related Examples
 

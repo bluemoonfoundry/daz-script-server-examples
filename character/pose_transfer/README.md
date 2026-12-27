@@ -1,17 +1,13 @@
 # Pose Transfer
 
+**Compatibility** — Script Server v2.20.0 and source revision `96a1064`, with dazpy 2.20.0.
+
 **Level:** Intermediate
 **Category:** Character
 
 ## Overview
 
 Reads every bone's local Euler rotation from a source figure in one pass, then applies matching rotations to a destination figure inside a single undo step (Ctrl+Z in DAZ Studio undoes the entire transfer).
-
-## What You'll Learn
-
-- Practical implementation of pose_transfer workflow
-- SDK patterns for remote DAZ Studio control
-- Production-ready code structure
 
 ## Prerequisites
 
@@ -26,16 +22,8 @@ No additional dependencies beyond `dazpy`.
 ## Usage
 
 ```bash
-python character/pose_transfer.py
+python character/pose_transfer/pose_transfer.py
 ```
-
-## How It Works
-
-[See code comments in the script for detailed implementation walkthrough]
-
-## Output
-
-[Example-specific output description]
 
 ## Related Examples
 

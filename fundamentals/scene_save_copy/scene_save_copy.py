@@ -16,11 +16,8 @@ The plugin uses the most side-effect-free strategy available:
 
 - **dirty/unsaved scenes** (unsaved changes present):
   ``Scene.saveScene(dest)`` to serialise, then restores the original
-  filename if the internal pointer changed.  As a side effect, any unsaved
-  changes are also flushed to the original file (unavoidable without the
-  ``doSave(saveOnly=true)`` API, which is compiled out of current
-  DAZ Studio 4.x builds).  The response ``method`` field tells you which
-  strategy was used.
+  filename if the internal pointer changed.  The plugin preserves the original file on disk. The response reports the
+  strategy and, for serialize+restore, whether the original was preserved.
 
 WHAT IT DEMONSTRATES
 --------------------
@@ -38,11 +35,11 @@ ENVIRONMENT SETUP
 
 2. Install / develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 3. Open any saved scene in DAZ Studio, then run:
 
-       python docs/examples/fundamentals/scene_save_copy.py --dest C:/tmp/backup.duf
+       python fundamentals/scene_save_copy/scene_save_copy.py --dest C:/tmp/backup.duf
 
 Usage:
     python scene_save_copy.py --dest <path>
@@ -106,11 +103,8 @@ def main() -> None:
     print(f"source : {result.get('source') or '(none)'}")
     print(f"method : {result.get('method')}")
 
-    if result.get("method") in ("serialize+restore",):
-        print(
-            "\nNote: the scene had unsaved changes. They have been written to the\n"
-            "original file as a side effect of the serialize+restore strategy."
-        )
+    if result.get("method") == "serialize+restore":
+        print(f"Original file preserved: {result.get('original_preserved')}")
 
     if args.compare:
         dest_path = args.dest.replace("/", os.sep)

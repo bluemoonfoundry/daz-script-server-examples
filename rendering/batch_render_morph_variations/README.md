@@ -1,17 +1,13 @@
 # Batch Render Morph Variations
 
+**Compatibility** — Script Server v2.20.0 and source revision `96a1064`, with dazpy 2.20.0.
+
 **Level:** Intermediate
 **Category:** Rendering
 
 ## Overview
 
 Renders a small, hardcoded matrix of expression morph combinations. Intended as a minimal starting template — edit the morph labels and value pairs at the top of the file.
-
-## What You'll Learn
-
-- Practical implementation of batch_render_morph_variations workflow
-- SDK patterns for remote DAZ Studio control
-- Production-ready code structure
 
 ## Prerequisites
 
@@ -26,16 +22,8 @@ No additional dependencies beyond `dazpy`.
 ## Usage
 
 ```bash
-python rendering/batch_render_morph_variations.py
+python rendering/batch_render_morph_variations/batch_render_morph_variations.py
 ```
-
-## How It Works
-
-[See code comments in the script for detailed implementation walkthrough]
-
-## Output
-
-[Example-specific output description]
 
 ## Related Examples
 

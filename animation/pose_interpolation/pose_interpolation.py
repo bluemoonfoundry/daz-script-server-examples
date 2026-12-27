@@ -61,11 +61,11 @@ ENVIRONMENT SETUP
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 4. Produce two state files with character_state.py, then run:
 
-       python docs/examples/animation/pose_interpolation.py --a neutral.json --b smile.json --steps 10
+       python animation/pose_interpolation/pose_interpolation.py --a neutral.json --b smile.json --steps 10
 
 Usage:
     python pose_interpolation.py --a neutral.json --b smile.json --steps 10

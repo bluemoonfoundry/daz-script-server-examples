@@ -1,90 +1,83 @@
-# daz-script-server Examples
+# DAZ Script Server examples
 
-Complete, categorized examples for [daz-script-server](https://github.com/bluemoonfoundry/daz-script-server) and the `dazpy` Python SDK.
+Choose a workflow by what you want to make or inspect. Each example links to its inputs, run command and output.
 
-[![License](https://img.shields.io/badge/license-AGPL%20v3-blue)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.8+-blue)](https://www.python.org/)
+**Compatibility.** The catalog uses [Script Server v2.20.0](https://github.com/bluemoonfoundry/daz-script-server/releases/tag/v2.20.0) as its release baseline. We also compared the source at [96a1064](https://github.com/bluemoonfoundry/daz-script-server/commit/96a1064865867e3467539e6ed23960931d7b3a4b). The TypeScript operator handoff requires the SDK from that commit. The [feature and verification guide](docs/VERIFICATION.md) lists differences, external dependencies and what was exercised.
 
-## Overview
+## Try a workflow
 
-This repository contains production-ready examples demonstrating how to control DAZ Studio remotely via the DazScriptServer plugin and dazpy Python SDK. Examples range from beginner tutorials to advanced production pipeline implementations.
+Run commands from the repository root. For local Python examples, use Python 3.10+ and install the SDK from a sibling Script Server checkout at the chosen revision:
 
-## Prerequisites
+```sh
+python -m pip install ../daz-script-server
+python rendering/portrait_session/portrait_session.py validate
+```
 
-- **DAZ Studio 4.5+** with [DazScriptServer plugin](https://github.com/bluemoonfoundry/daz-script-server) installed and running
-- **Python 3.8+**
-- **dazpy SDK:** `pip install dazpy`
+Validation runs offline. For live steps, open DAZ Studio with Script Server enabled. Both SDKs default to the local server and use Studio’s local token file. Use a working copy for examples that load figures, change poses, place cameras or render. Individual READMEs describe any extra packages, content, models or services.
 
-## Quick Start
+For TypeScript, use Node.js 22.18+ to run the source directly:
 
-1. Start DAZ Studio with DazScriptServer plugin active (check status in DAZ Studio Panes → Daz Script Server)
-2. Clone this repo: `git clone https://github.com/bluemoonfoundry/daz-script-server-examples.git`
-3. Install dazpy: `pip install dazpy`
-4. Navigate to an example: `cd fundamentals/raw_script/`
-5. Install example dependencies (if requirements.txt exists): `pip install -r requirements.txt`
-6. Run the example: `python raw_script.py`
+```sh
+npm install --prefix typescript
+node typescript/dialogue_coverage/dialogue.ts
+```
 
-## Examples by Category
+The dialogue example prints a shot list offline. Use its camera-placement switch when the actors are on their marks. For a first live Python check, run `python fundamentals/raw_script/raw_script.py`.
 
-| Example | Category | Level | Description | Dependencies |
-|---------|----------|-------|-------------|--------------|
-| [batch_operations](fundamentals/batch_operations/) | fundamentals | Intermediate | Shows how `Batch` bundles multiple independent DazScript reads into a single HTTP round-trip.  Readi... | None |
-| [raw_script](fundamentals/raw_script/) | fundamentals | Beginner | Drop down to raw DazScript when the typed SDK doesn't expose what you need. Executes an IIFE against... | None |
-| [scene_event_monitor](fundamentals/scene_event_monitor/) | fundamentals | Intermediate | Connects to the `GET /scene/events` SSE stream and reacts to live DAZ Studio activity — node additio... | None |
-| [scene_introspection](fundamentals/scene_introspection/) | fundamentals | Beginner | Read-only dump of the entire scene hierarchy and world-space transforms. Output is JSON and can be p... | None |
-| [scene_inventory](fundamentals/scene_inventory/) | fundamentals | Intermediate | Collects a structured report for every node in the scene — type, label, world position, visibility, ... | None |
-| [scene_save_copy](fundamentals/scene_save_copy/) | fundamentals | Beginner | Saves a copy of the current scene to a new path — the Python equivalent of DAZ Studio's "Save a Copy... | None |
-| [animation_frame_dump](character/animation_frame_dump/) | character | Intermediate | Scrubs through the timeline entirely inside DazScript — `Scene.setFrame()` advances the playhead ser... | None |
-| [character_state](character/character_state/) | character | Intermediate | Saves a character's complete state — shape morphs, expression / FACS controls, and bone rotations — ... | None |
-| [ik_bone_to_target](character/ik_bone_to_target/) | character | Advanced | Moves a specified bone on one figure toward a named target node using a simple iterative IK approach... | None |
-| [pose_transfer](character/pose_transfer/) | character | Intermediate | Reads every bone's local Euler rotation from a source figure in one pass, then applies matching rota... | None |
-| [animation_mixing](animation/animation_mixing/) | animation | Advanced | Treats captured animation files (from `animation_frame_dump.py`) as editable clips.  All operations ... | None |
-| [keyframe_baking](animation/keyframe_baking/) | animation | Advanced | Reads the evaluated bone rotations and morph values of an animated figure at the current frame, then... | None |
-| [pose_interpolation](animation/pose_interpolation/) | animation | Intermediate | Loads two state files produced by `character_state.py`, interpolates all bone rotations, morph value... | None |
-| [body_measurements](geometry/body_measurements/) | geometry | Advanced | Computes practical body measurements for a selected figure by pulling the posed mesh into Python, sl... | Yes |
-| [geometry_analysis](geometry/geometry_analysis/) | geometry | Intermediate | Retrieves a figure's mesh metadata, computes axis-aligned bounding boxes for both the rest and posed... | None |
-| [scene_to_usd](export/scene_to_usd/) | export | Advanced | Interrogates the live DAZ Studio scene through the HTTP API and writes a Pixar USD file — without to... | Yes |
-| [batch_render_morph_variations](rendering/batch_render_morph_variations/) | rendering | Intermediate | Renders a small, hardcoded matrix of expression morph combinations. Intended as a minimal starting t... | None |
-| [capture_viewport](rendering/capture_viewport/) | rendering | Beginner | Captures the active DAZ Studio 3D viewport to a file without triggering an iRay render.  Three modes... | Yes |
-| [comfyui_enhance](rendering/comfyui_enhance/) | rendering | Advanced | End-to-end pipeline that captures the active DAZ Studio viewport and submits the result to a local [... | Yes |
-| [material_color_variations](rendering/material_color_variations/) | rendering | Intermediate | Renders a node's material surface in multiple diffuse colours.  The original colour is saved before ... | None |
-| [multi_camera_render](rendering/multi_camera_render/) | rendering | Beginner | Iterates every camera in the scene (or a named subset) and renders from each one to `<out>/<camera_l... | None |
-| [sprite_matrix](rendering/sprite_matrix/) | rendering | Advanced | Production pipeline for one sprite: given a scene with the sprite already loaded (a specific outfit,... | Yes |
-| [turntable](rendering/turntable/) | rendering | Beginner | Rotates a figure around its local Y axis in equal steps and renders each frame to a numbered PNG.  E... | None |
-| [vn_render_workflow](rendering/vn_render_workflow/) | rendering | Advanced | Four patterns for VN (visual novel) render pipelines.  VN production generates many renders of the s... | None |
-| [dataset_generator](ml_data/dataset_generator/) | ml_data | Intermediate | Randomises a set of expression morphs on a Genesis 9 figure and renders each variation to a numbered... | None |
-| [expression_transfer](ai_vision/expression_transfer/) | ai_vision | Advanced | Extracts a facial expression from a photo using MediaPipe FaceLandmarker, computes Action Unit (AU) ... | Yes |
-| [webcam_expression_mirror](ai_vision/webcam_expression_mirror/) | ai_vision | Advanced | Captures frames from your webcam, runs MediaPipe FaceLandmarker on each frame, and streams the resul... | Yes |
-| [pose_transfer_photo](ai_vision/pose_transfer_photo/) | ai_vision | Advanced | Extracts a body pose from a photo using MediaPipe PoseLandmarker and drives a figure's hands and fee... | Yes |
+## Inspect and protect a working scene
 
-## Categories
+- [Check the connection](fundamentals/raw_script/) — Read the current selection using a short DazScript.
+- [Explore the scene tree](fundamentals/scene_introspection/) — Inspect parentage and world transforms.
+- [Inventory a scene](fundamentals/scene_inventory/) — Save a node-by-node report for handoff.
+- [Save a working copy](fundamentals/scene_save_copy/) — Write a separate DUF before changing a scene.
+- [Batch scene reads](fundamentals/batch_operations/) — Compare individual requests with a batched read.
+- [Watch a session](fundamentals/scene_event_monitor/) — Follow live scene changes as they happen.
+- [Check an operator handoff](typescript/session_handoff/) — Read dialog state and registered script names. TypeScript SDK at **96a1064**.
 
-- **fundamentals/** — Core SDK patterns, scene inspection, batching, events
-- **character/** — Pose, state, IK, animation dumps
-- **animation/** — Keyframe baking, clip mixing, interpolation
-- **geometry/** — Mesh analysis, body measurements
-- **export/** — USD export, format conversion
-- **rendering/** — Turntable, multi-cam, batch renders, VN workflows, external pipelines
-- **ml_data/** — Dataset generation for ML training
-- **ai_vision/** — MediaPipe expression transfer, webcam mirroring, photo-based body pose transfer
-- **bvh/** — BVH motion-capture import (in development)
+## Pose characters and direct performances
 
-## Skill Level Guide
+- [Save a performance](character/character_state/) — Capture and reapply a character’s pose and expression.
+- [Transfer a pose](character/pose_transfer/) — Copy matching local bone rotations between figures.
+- [Place a hand or foot](character/ik_bone_to_target/) — Align a limb to a target in the scene.
+- [Work from an expression reference](ai_vision/expression_transfer/) — Map facial landmarks from a photograph to morph controls.
+- [Block a pose from a photograph](ai_vision/pose_transfer_photo/) — Estimate body landmarks and solve a figure’s pose.
+- [Perform expressions live](ai_vision/webcam_expression_mirror/) — Drive facial controls from a webcam.
+- [Stage a seated costume](character/seated_costume/) — Place a pre-posed actor on a chair, review contact and optionally drape dForce clothing.
 
-- **Beginner:** Single HTTP call patterns, basic SDK usage, clear 1:1 mapping to DAZ Studio concepts. Start here if new to dazpy.
-- **Intermediate:** Multiple API calls, state management, batch operations, moderate Python complexity. Requires understanding of DAZ Studio object model.
-- **Advanced:** External integrations, complex pipelines, async patterns, production-scale techniques. Assumes Python proficiency and pipeline architecture experience.
+## Edit and review motion
 
-## Contributing
+- [Compare mocap naming conventions](bvh/bvh_bone_maps/) — Inspect the offline mapping tables.
+- [Identify a rig](bvh/bvh_discover/) — Compare a live figure’s bone names with known mappings.
+- [Rehearse motion capture](bvh/bvh_import/) — Apply BVH motion to a figure, optionally rendering frames.
+- [Record a take](character/animation_frame_dump/) — Save evaluated bone rotations across the timeline.
+- [Edit takes](animation/animation_mixing/) — Trim, blend or combine captured clips.
+- [Find an in-between](animation/pose_interpolation/) — Interpolate between two saved character states.
+- [Bake a performance](animation/keyframe_baking/) — Write evaluated values as keys.
+- [Check a planted foot](animation/foot_plant_review/) — Measure sideways drift across a chosen contact interval.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on submitting new examples.
+## Frame, light and review shots
 
-## License
+- [Stage a portrait session](rendering/portrait_session/) — Plan a lighting rig and render wardrobe and expression proofs.
+- [Plan a dialogue scene](typescript/dialogue_coverage/) — Arrange three beats into coverage and review continuity before placing cameras. TypeScript.
+- [Explore a story beat](rendering/vn_render_workflow/) — Compare expressions, fill levels and two-character reactions.
+- [Capture a reference](rendering/capture_viewport/) — Make a clean screenshot or extract a transparent sprite.
+- [Compare angles](rendering/multi_camera_render/) — Render the same scene from several cameras.
+- [Review a silhouette](rendering/turntable/) — Rotate a figure in even increments for a turntable.
+- [Deliver a camera proof](rendering/proof_delivery/) — Check framing and lighting, then collect a low-resolution render by job ID.
 
-AGPL v3 (matches parent repository)
+## Produce variants and image sets
 
-## Links
+- [Compare material colors](rendering/material_color_variations/) — Render colorways of one surface.
+- [Compare expressions](rendering/batch_render_morph_variations/) — Render a matrix of morph settings.
+- [Build a character sprite set](rendering/sprite_matrix/) — Combine poses, expressions and camera angles with optional ComfyUI stylization.
+- [Develop a viewport sketch](rendering/comfyui_enhance/) — Send a captured or existing image through a local ComfyUI workflow.
+- [Generate labeled expression references](ml_data/dataset_generator/) — Render randomized morph combinations with their values.
 
-- [daz-script-server repository](https://github.com/bluemoonfoundry/daz-script-server)
-- [dazpy PyPI package](https://pypi.org/project/dazpy/)
-- [DazScriptServer plugin documentation](https://github.com/bluemoonfoundry/daz-script-server#readme)
+## Measure and exchange assets
+
+- [Measure a figure](geometry/body_measurements/) — Estimate circumferences from horizontal slices through the posed mesh.
+- [Inspect a mesh](geometry/geometry_analysis/) — Compare bounds and examine topology.
+- [Export a USD scene](export/scene_to_usd/) — Write supported scene geometry and attributes for another DCC.
+- [Hand off a pose for Unreal](export/unreal_pose_handoff/) — Export local quaternions, morph values and shot metadata as JSON.
+
+See [Contributing](CONTRIBUTING.md) for guidance on adding a workflow.

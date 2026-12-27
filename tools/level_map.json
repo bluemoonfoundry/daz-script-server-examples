@@ -28,5 +28,12 @@
   "ai_vision/webcam_expression_mirror": "Advanced",
   "bvh/bvh_discover": "Intermediate",
   "bvh/bvh_import": "Advanced",
-  "bvh/bvh_bone_maps": "Advanced"
+  "bvh/bvh_bone_maps": "Advanced",
+  "typescript/session_handoff": "Beginner",
+  "typescript/dialogue_coverage": "Intermediate",
+  "rendering/portrait_session": "Intermediate",
+  "rendering/proof_delivery": "Intermediate",
+  "character/seated_costume": "Intermediate",
+  "animation/foot_plant_review": "Intermediate",
+  "export/unreal_pose_handoff": "Intermediate"
 }

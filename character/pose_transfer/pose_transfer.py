@@ -36,12 +36,12 @@ ENVIRONMENT SETUP
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 4. Open a scene in DAZ Studio containing two Genesis 9 figures labelled
    "Genesis 9" and "Genesis 9-2", then run:
 
-       python docs/examples/character/pose_transfer.py
+       python character/pose_transfer/pose_transfer.py
 
 Usage:
     python pose_transfer.py

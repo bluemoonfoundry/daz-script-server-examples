@@ -200,9 +200,7 @@ def main() -> None:
 
     chain = profile.suggest_primary_chain(args.bone)
     if chain is not None:
-        from dazpy._interaction import _alignment_chain_names
-        chain_names = _alignment_chain_names(profile, chain)
-        print(f"  IK chain ({chain.role}/{chain.side}): {chain_names}")
+        print(f"  IK chain ({chain.role}/{chain.side}): {chain.bones}")
     else:
         print(yellow("  WARNING: no IK chain suggestion for this bone — solver may skip"))
 
@@ -226,7 +224,7 @@ def main() -> None:
     print(f"\nRunning IK: moving {args.bone!r} toward {_fmt_vec(target_pos)} …")
 
     try:
-        from dazpy._interaction import align_single_limb_target, ResolvedInteractionTarget
+        from dazpy import align_single_limb_target, ResolvedInteractionTarget
 
         resolved = ResolvedInteractionTarget(
             figure_label=args.source,

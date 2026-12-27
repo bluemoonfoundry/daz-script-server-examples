@@ -51,11 +51,11 @@ ENVIRONMENT SETUP
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 4. Open a scene in DAZ Studio containing the target figure, then run:
 
-       python docs/examples/character/character_state.py save --figure "Genesis 9" --out state.json
+       python character/character_state/character_state.py save --figure "Genesis 9" --out state.json
 
 Usage:
     python character_state.py save    --figure "Genesis 9" --out state.json

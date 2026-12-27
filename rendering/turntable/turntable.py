@@ -38,11 +38,11 @@ ENVIRONMENT SETUP
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 4. Open a scene in DAZ Studio containing the target figure, then run:
 
-       python docs/examples/rendering/turntable.py
+       python rendering/turntable/turntable.py
 
 Usage:
     python turntable.py

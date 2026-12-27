@@ -53,12 +53,12 @@ ENVIRONMENT SETUP
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 4. Open a scene in DAZ Studio, then run this script from the repo root or
    from the docs/examples directory:
 
-       python docs/examples/export/scene_to_usd.py --out scene.usda
+       python export/scene_to_usd/scene_to_usd.py --out scene.usda
 
 VIEWING THE OUTPUT
 ------------------
@@ -91,7 +91,7 @@ import re
 
 from pxr import Gf, Sdf, Usd, UsdGeom, UsdLux, UsdShade, UsdSkel
 
-from dazpy import DazCamera, DazClient, DazGeometry, DazLight, DazScene, NodeIdentifier
+from dazpy import DazCamera, DazClient, DazGeometry, DazLight, DazNode, DazScene, NodeIdentifier
 
 # ── helpers ───────────────────────────────────────────────────────────────────
 
@@ -176,7 +176,7 @@ def _write_mesh(stage: Usd.Stage, mesh_path: str, geom: DazGeometry, points: lis
 def _write_material(
     stage: Usd.Stage,
     mat_root: str,
-    node: "DazNode",  # noqa: F821
+    node: "DazNode",
     mesh_path: str,
 ) -> None:
     """Bind a UsdPreviewSurface material to the mesh prim at *mesh_path*."""
@@ -374,7 +374,7 @@ def _write_curves(
     return n_strands
 
 
-def _apply_transform(xformable: UsdGeom.Xformable, node: "DazNode") -> None:  # noqa: F821
+def _apply_transform(xformable: UsdGeom.Xformable, node: "DazNode") -> None:
     pos = node.position or {"x": 0.0, "y": 0.0, "z": 0.0}
     rot = node.rotation or {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}
     xformable.AddTranslateOp().Set(Gf.Vec3d(pos["x"], pos["y"], pos["z"]))

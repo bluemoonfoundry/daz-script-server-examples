@@ -82,7 +82,7 @@ ENVIRONMENT SETUP
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 4. Open a scene in DAZ Studio containing a Genesis 9 figure (named "Jason
    Cross" by default — override with --figure), then run:

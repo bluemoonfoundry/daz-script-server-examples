@@ -78,11 +78,11 @@ ENVIRONMENT SETUP
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 4. Open a scene in DAZ Studio with an animated Genesis 9 figure, then run:
 
-       python docs/examples/character/animation_frame_dump.py --figure "Genesis 9" --out anim.json
+       python character/animation_frame_dump/animation_frame_dump.py --figure "Genesis 9" --out anim.json
 
 Usage:
     python animation_frame_dump.py --figure "Genesis 9" --out anim.json

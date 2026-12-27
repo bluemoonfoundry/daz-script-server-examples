@@ -1,17 +1,13 @@
 # Webcam Expression Mirror
 
+**Compatibility** — Script Server v2.20.0 and source revision `96a1064`, with dazpy 2.20.0.
+
 **Level:** Advanced
 **Category:** AI/Vision
 
 ## Overview
 
 Captures frames from your webcam, runs MediaPipe FaceLandmarker on each frame, and streams the resulting FACS morph values to a Genesis 9 figure at up to `--fps` updates per second.  The figure's expression updates live as your face moves.
-
-## What You'll Learn
-
-- Practical implementation of webcam_expression_mirror workflow
-- SDK patterns for remote DAZ Studio control
-- Production-ready code structure
 
 ## Prerequisites
 
@@ -21,12 +17,12 @@ Captures frames from your webcam, runs MediaPipe FaceLandmarker on each frame, a
 
 ## Dependencies
 
-No additional dependencies beyond `dazpy`.
+From the repository root, run `python -m pip install -r ai_vision/webcam_expression_mirror/requirements.txt`.
 
 ## Usage
 
 ```bash
-pip install mediapipe opencv-python numpy
+python ai_vision/webcam_expression_mirror/webcam_expression_mirror.py --help
 ```
 
 
@@ -40,14 +36,6 @@ pip install mediapipe opencv-python numpy
 | `--fps N` | `10` | Max DAZ Studio updates per second |
 | `--smooth FLOAT` | `0.5` | EMA smoothing: `0` = raw/responsive, `0.9` = very smooth |
 
-
-## How It Works
-
-[See code comments in the script for detailed implementation walkthrough]
-
-## Output
-
-[Example-specific output description]
 
 ## Related Examples
 

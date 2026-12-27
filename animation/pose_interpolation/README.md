@@ -1,17 +1,13 @@
 # Pose Interpolation
 
+**Compatibility** — Script Server v2.20.0 and source revision `96a1064`, with dazpy 2.20.0.
+
 **Level:** Intermediate
 **Category:** Animation
 
 ## Overview
 
 Loads two state files produced by `character_state.py`, interpolates all bone rotations, morph values, and FACS properties across N steps using a configurable easing curve, and renders each frame.
-
-## What You'll Learn
-
-- Practical implementation of pose_interpolation workflow
-- SDK patterns for remote DAZ Studio control
-- Production-ready code structure
 
 ## Prerequisites
 
@@ -26,7 +22,8 @@ No additional dependencies beyond `dazpy`.
 ## Usage
 
 ```bash
-ffmpeg -framerate 24 -i frame_%03d.png interpolation.mp4
+python animation/pose_interpolation/pose_interpolation.py --a start.json --b end.json --out inbetweens
+ffmpeg -framerate 24 -i inbetweens/frame_%03d.png interpolation.mp4
 ```
 
 
@@ -42,14 +39,6 @@ ffmpeg -framerate 24 -i frame_%03d.png interpolation.mp4
 | `--width PX` | `1920` | Render width |
 | `--height PX` | `1080` | Render height |
 
-
-## How It Works
-
-[See code comments in the script for detailed implementation walkthrough]
-
-## Output
-
-[Example-specific output description]
 
 ## Related Examples
 

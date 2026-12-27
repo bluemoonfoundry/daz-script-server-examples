@@ -37,12 +37,12 @@ ENVIRONMENT SETUP
 
 3. Install or develop-install the dazpy SDK (from the repo root):
 
-       pip install -e .
+       python -m pip install -e ../daz-script-server
 
 4. Open a scene in DAZ Studio containing a Genesis 9 figure, then run this
    script from the repo root or from the docs/examples directory:
 
-       python docs/examples/rendering/batch_render_morph_variations.py
+       python rendering/batch_render_morph_variations/batch_render_morph_variations.py
 
 Usage:
     python batch_render_morph_variations.py
